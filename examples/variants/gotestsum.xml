@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="4" failures="1" errors="0" time="0.731000">
+	<testsuite tests="4" failures="1" time="0.731000" name="example.com/shop/cache" timestamp="2026-09-14T16:10:02Z">
+		<properties>
+			<property name="go.version" value="go1.23.2 linux/amd64"></property>
+		</properties>
+		<testcase classname="example.com/shop/cache" name="TestGet" time="0.000000"></testcase>
+		<testcase classname="example.com/shop/cache" name="TestExpiry/short_ttl" time="0.510000">
+			<failure message="Failed" type="">=== RUN   TestExpiry/short_ttl&#xA;    cache_test.go:48: entry still present after 512ms&#xA;--- FAIL: TestExpiry/short_ttl (0.51s)&#xA;</failure>
+		</testcase>
+		<testcase classname="example.com/shop/cache" name="TestExpiry" time="0.510000"></testcase>
+		<testcase classname="example.com/shop/cache" name="TestRedis" time="0.000000">
+			<skipped message="=== RUN   TestRedis&#xA;    cache_test.go:70: REDIS_URL not set&#xA;--- SKIP: TestRedis (0.00s)&#xA;"></skipped>
+		</testcase>
+	</testsuite>
+</testsuites>

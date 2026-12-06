@@ -1,0 +1,149 @@
+# flake-hunter 0.1.0 quarantine list: 12 flaky tests.
+# Each entry passed and failed on the same commit. Skip or retry these while you
+# fix them; the reason and evidence say why each one is here.
+version: 1
+quarantine:
+  - test: "tests.unit.test_cache::test_cold_start_reports_miss"
+    flake_score: 0.294565
+    credible_interval: [0.260154, 0.329993]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 45 times; flakes 68% (135/198) when it runs after tests.unit.test_cache::test_warm_cache_populates, 0% (0/212) otherwise; top failure: AssertionError: assert 'hit' == 'miss'"
+    runs: 410
+    flakes: 135
+    same_commit_flips: 61
+    first_seen: "2026-09-01T15:42:24Z"
+    last_seen: "2026-10-12T21:05:17Z"
+    example_commits: ["62e338d74ff1", "4f7f505aef9e", "d25b001a3ff4"]
+    signature: "f9ee9fd5"
+  - test: "tests.integration.test_registry::test_fetch_remote_index"
+    flake_score: 0.142391
+    credible_interval: [0.11653, 0.170022]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 17 times; flakes 52% (64/123) in the 02:00 UTC hour, 0% (1/287) otherwise; top failure: requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='mirror.example.org', port=<n>): Read timed out. (read timeout=<n>)"
+    runs: 410
+    flakes: 65
+    same_commit_flips: 27
+    first_seen: "2026-09-02T02:17:19Z"
+    last_seen: "2026-10-12T02:14:08Z"
+    example_commits: ["d25b001a3ff4", "199bfca8b6f3", "a9421cc1c930"]
+    signature: "af03a207"
+  - test: "tests.integration.test_invoices::test_invoice_totals"
+    flake_score: 0.06413
+    credible_interval: [0.046498, 0.083917]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 15 times; top failure: psycopg.OperationalError: connection to server at \"<ip>\", port <n> failed: Connection refused"
+    runs: 410
+    flakes: 29
+    same_commit_flips: 21
+    first_seen: "2026-09-01T19:04:31Z"
+    last_seen: "2026-10-12T02:14:07Z"
+    example_commits: ["d25b001a3ff4", "199bfca8b6f3", "a9421cc1c930"]
+    signature: "ed3fbcd0"
+  - test: "tests.integration.test_refunds::test_partial_refund"
+    flake_score: 0.06413
+    credible_interval: [0.046498, 0.083917]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 14 times; top failure: psycopg.OperationalError: connection to server at \"<ip>\", port <n> failed: Connection refused"
+    runs: 410
+    flakes: 29
+    same_commit_flips: 22
+    first_seen: "2026-09-01T19:04:31Z"
+    last_seen: "2026-10-12T02:14:07Z"
+    example_commits: ["d25b001a3ff4", "199bfca8b6f3", "a9421cc1c930"]
+    signature: "ed3fbcd0"
+  - test: "tests.integration.test_orders::test_create_order"
+    flake_score: 0.055435
+    credible_interval: [0.039069, 0.073997]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 13 times; top failure: psycopg.OperationalError: connection to server at \"<ip>\", port <n> failed: Connection refused"
+    runs: 410
+    flakes: 25
+    same_commit_flips: 20
+    first_seen: "2026-09-03T02:08:17Z"
+    last_seen: "2026-10-12T02:14:07Z"
+    example_commits: ["199bfca8b6f3", "a9421cc1c930", "f1c4261e5351"]
+    signature: "ed3fbcd0"
+  - test: "tests.integration.test_orders::test_cancel_order"
+    flake_score: 0.053261
+    credible_interval: [0.037229, 0.071499]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 12 times; top failure: psycopg.OperationalError: connection to server at \"<ip>\", port <n> failed: Connection refused"
+    runs: 410
+    flakes: 24
+    same_commit_flips: 19
+    first_seen: "2026-09-01T19:04:31Z"
+    last_seen: "2026-10-12T02:14:07Z"
+    example_commits: ["d25b001a3ff4", "199bfca8b6f3", "a9421cc1c930"]
+    signature: "ed3fbcd0"
+  - test: "tests.unit.test_upload::test_progress_callback_fires_within_deadline"
+    flake_score: 0.053261
+    credible_interval: [0.037229, 0.071499]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 10 times; flakes 17% (24/139) on windows, 0% (0/271) otherwise; top failure: AssertionError: progress callback fired after <n> ms, deadline <n> ms"
+    runs: 410
+    flakes: 24
+    same_commit_flips: 19
+    first_seen: "2026-09-01T16:18:42Z"
+    last_seen: "2026-10-12T02:14:07Z"
+    example_commits: ["4f7f505aef9e", "199bfca8b6f3", "f1c4261e5351"]
+    signature: "5a371343"
+  - test: "tests.unit.test_proc::test_rounds_nested_keys"
+    flake_score: 0.016304
+    credible_interval: [0.007934, 0.027051]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 3 times; top failure: AssertionError: assert <n> == <n>"
+    runs: 410
+    flakes: 7
+    same_commit_flips: 6
+    first_seen: "2026-09-01T12:06:47Z"
+    last_seen: "2026-10-12T13:02:59Z"
+    example_commits: ["475eb46c5296", "9e3fab8c3bfc", "02eaa7f3b4a7"]
+    signature: "150a8571"
+  - test: "tests.unit.test_retry::test_rejects_large_payload"
+    flake_score: 0.01413
+    credible_interval: [0.006436, 0.024209]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 4 times; top failure: KeyError: 'field_<n>'"
+    runs: 410
+    flakes: 6
+    same_commit_flips: 6
+    first_seen: "2026-09-01T12:06:20Z"
+    last_seen: "2026-09-18T17:07:22Z"
+    example_commits: ["475eb46c5296", "30b49895d1a0", "6f688d3e481a"]
+    signature: "67c672ee"
+  - test: "tests.unit.test_config::test_caches_unknown_enum"
+    flake_score: 0.011957
+    credible_interval: [0.004996, 0.021308]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 5 times; top failure: AssertionError: assert <n> == <n>"
+    runs: 410
+    flakes: 5
+    same_commit_flips: 5
+    first_seen: "2026-09-10T16:39:14Z"
+    last_seen: "2026-10-02T21:54:37Z"
+    example_commits: ["e8a981a049d7", "c7e90a88d519", "b15b0be23b7a"]
+    signature: "150a8571"
+  - test: "tests.integration.test_accounts::test_accepts_long_lines"
+    flake_score: 0.009783
+    credible_interval: [0.003629, 0.018331]
+    evidence: "retry"
+    reason: "passed and failed on the same commit in the same OS and job 2 times; top failure: KeyError: 'field_<n>'"
+    runs: 410
+    flakes: 4
+    same_commit_flips: 4
+    first_seen: "2026-09-06T02:21:55Z"
+    last_seen: "2026-09-24T12:29:23Z"
+    example_commits: ["f1c4261e5351", "5c2011bef2c3", "d1d685457562"]
+    signature: "67c672ee"
+  - test: "tests.unit.test_queue::test_sorts_utc_offsets"
+    flake_score: 0.003261
+    credible_interval: [0.000383, 0.008481]
+    evidence: "same-commit"
+    reason: "passed and failed on 1 commit; top failure: KeyError: 'field_<n>'"
+    runs: 410
+    flakes: 1
+    same_commit_flips: 1
+    first_seen: "2026-10-06T12:42:28Z"
+    last_seen: "2026-10-06T12:42:28Z"
+    example_commits: ["4ee75bb6cc69"]
+    signature: "67c672ee"

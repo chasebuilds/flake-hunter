@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="1" failures="1" skipped="1" tests="5" time="1.912" timestamp="2026-09-14T16:02:11" hostname="runner">
+    <testcase classname="tests.test_api" name="test_list_users" time="0.031" />
+    <testcase classname="tests.test_api" name="test_create_user[admin]" time="0.044">
+      <failure message="AssertionError: assert 500 == 201">def test_create_user(role):
+&gt;       assert resp.status_code == 201
+E       AssertionError: assert 500 == 201
+
+tests/test_api.py:41: AssertionError</failure>
+    </testcase>
+    <testcase classname="tests.test_api" name="test_delete_user" time="0.002">
+      <skipped type="pytest.skip" message="needs a database">tests/test_api.py:55: needs a database</skipped>
+    </testcase>
+    <testcase classname="tests.test_db" name="test_migrations" time="1.800">
+      <error message="failed on setup with &quot;psycopg.OperationalError: connection refused&quot;">fixture 'db' failed</error>
+    </testcase>
+    <testcase classname="tests.test_db" name="test_rollback" time="0.035">
+      <system-out>BEGIN; ROLLBACK;</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

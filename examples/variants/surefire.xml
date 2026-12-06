@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.example.OrderServiceTest" time="3.2" tests="5" errors="0" skipped="1" failures="1">
+  <properties>
+    <property name="java.version" value="21.0.4"/>
+    <property name="sha" value="5e0c1d2a9b7f"/>
+    <property name="branch" value="main"/>
+  </properties>
+  <testcase name="placesOrder" classname="com.example.OrderServiceTest" time="0.12"/>
+  <testcase name="cancelsOrder" classname="com.example.OrderServiceTest" time="1.70">
+    <flakyFailure message="expected: &lt;CANCELLED&gt; but was: &lt;PENDING&gt;" type="org.opentest4j.AssertionFailedError">
+      <stackTrace>org.opentest4j.AssertionFailedError: expected: &lt;CANCELLED&gt; but was: &lt;PENDING&gt;</stackTrace>
+      <system-out>retrying</system-out>
+    </flakyFailure>
+  </testcase>
+  <testcase name="refundsOrder" classname="com.example.OrderServiceTest" time="0.95">
+    <failure message="Timed out after 500 ms" type="java.util.concurrent.TimeoutException">java.util.concurrent.TimeoutException: Timed out after 500 ms</failure>
+    <rerunFailure message="Timed out after 500 ms" type="java.util.concurrent.TimeoutException"/>
+  </testcase>
+  <testcase name="listsOrders" classname="com.example.OrderServiceTest" time="0.01">
+    <skipped message="@Disabled"/>
+  </testcase>
+  <testcase name="auditsOrder" classname="com.example.OrderServiceTest" time="0.40"/>
+</testsuite>

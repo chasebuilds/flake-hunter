@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+  <testsuite name="Shop.Tests.dll" tests="4" failures="1" errors="0" skipped="1" time="0.912">
+    <testsuite name="Shop.Tests.Inventory">
+      <testcase name="Shop.Tests.Inventory.Reserve" classname="Shop.Tests.Inventory" time="0.020" result="Passed" />
+      <testcase name="Shop.Tests.Inventory.Release" classname="Shop.Tests.Inventory" time="0,750" status="Failed">
+        <failure>
+          <message><![CDATA[Expected: 3 But was: 2]]></message>
+          <stack-trace><![CDATA[at Shop.Tests.Inventory.Release() in /src/Shop.Tests/Inventory.cs:line 41]]></stack-trace>
+        </failure>
+      </testcase>
+      <testcase name="Shop.Tests.Inventory.Restock" classname="Shop.Tests.Inventory" time="0.001" result="Ignored" />
+      <testcase name="Shop.Tests.Inventory.Audit" classname="Shop.Tests.Inventory" time="0.141" result="Passed" />
+    </testsuite>
+  </testsuite>
+</testsuites>
