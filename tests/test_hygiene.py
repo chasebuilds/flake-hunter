@@ -69,7 +69,7 @@ def test_no_local_paths_or_personal_info(path):
     for word in ("App" + "Data", "One" + "Drive"):
         assert word not in body
     home = Path.home().name
-    if len(home) >= 4:
+    if len(home) >= 4 and home.lower() != "runner":
         assert home.lower() not in body.lower()
     emails = re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+", body)
     assert [e for e in emails if not e.endswith(("example.org", "example.com"))] == []
